@@ -1,24 +1,24 @@
-import { StyleSheet, Text, useColorScheme, View } from "react-native";
 import { Link } from "expo-router";
+import { StyleSheet } from "react-native";
 
-import { Colors } from "../constants/colors";
+import ThemedView from "../components/ThemedView";
+import ThemedText from "../components/ThemedText";
 
-export default function About() {
-  const colorScheme = useColorScheme();
-  const theme = Colors[colorScheme] ?? Colors.light;
-
+const About = () => {
   return (
-    <View style={[styles.container, { backgroundColor: theme.uiBackground }]}>
-      <Text style={[styles.title, { color: theme.title }]}>About Page</Text>
+    <ThemedView style={styles.container}>
+      <ThemedText style={styles.title} title={true}>
+        About Page
+      </ThemedText>
+
       <Link href="/" style={styles.link}>
-        Back Home
+        <ThemedText>Home Page</ThemedText>
       </Link>
-      <Link href="/contact" style={styles.link}>
-        Contact Page
-      </Link>
-    </View>
+    </ThemedView>
   );
-}
+};
+
+export default About;
 
 const styles = StyleSheet.create({
   container: {
@@ -27,14 +27,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   title: {
-    fontWeight: "800",
-    fontSize: 24,
-    marginBottom: 10,
+    fontWeight: "bold",
+    fontSize: 18,
   },
   link: {
-    color: "rgb(149, 61, 251)",
     marginVertical: 10,
-    fontSize: 18,
     borderBottomWidth: 1,
   },
 });

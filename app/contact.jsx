@@ -1,20 +1,24 @@
-import { StyleSheet, Text, View } from "react-native";
 import { Link } from "expo-router";
+import { StyleSheet } from "react-native";
 
-export default function Contact() {
+import ThemedView from "../components/ThemedView";
+import ThemedText from "../components/ThemedText";
+
+const Contact = () => {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Contact Page</Text>
+    <ThemedView style={styles.container}>
+      <ThemedText style={styles.title} title={true}>
+        Contact Page
+      </ThemedText>
 
       <Link href="/" style={styles.link}>
-        Back Home
+        <ThemedText>Home Page</ThemedText>
       </Link>
-      <Link href="/about" style={styles.link}>
-        About Page
-      </Link>
-    </View>
+    </ThemedView>
   );
-}
+};
+
+export default Contact;
 
 const styles = StyleSheet.create({
   container: {
@@ -23,14 +27,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   title: {
-    fontWeight: "800",
-    fontSize: 24,
-    marginBottom: 10,
+    fontWeight: "bold",
+    fontSize: 18,
   },
   link: {
-    color: "rgb(149, 61, 251)",
     marginVertical: 10,
-    fontSize: 18,
     borderBottomWidth: 1,
   },
 });
